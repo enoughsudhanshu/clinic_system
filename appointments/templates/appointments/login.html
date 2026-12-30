@@ -1,0 +1,26 @@
+{% extends 'appointments/base.html' %}
+
+{% block title %}Login - Clinic Care{% endblock %}
+
+{% block content %}
+<div class="card auth-card">
+    <h1>Clinic Login</h1>
+
+    {% if error %}
+        <div class="error-box">{{ error }}</div>
+    {% endif %}
+
+    <form method="POST">
+        {% csrf_token %}
+        <label for="username">Username:</label>
+        <input type="text" id="username" name="username" required>
+
+        <label for="password">Password:</label>
+        <input type="password" id="password" name="password" required>
+
+        <button type="submit" class="btn btn-primary btn-full">Login</button>
+    </form>
+
+    <p class="auth-footer">New user? <a href="{% url 'signup' %}">Create an account</a></p>
+</div>
+{% endblock %}

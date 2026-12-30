@@ -1,0 +1,33 @@
+{% extends 'appointments/base.html' %}
+
+{% block title %}Sign Up - Clinic Care{% endblock %}
+
+{% block content %}
+<div class="card auth-card">
+    <h1>Create Account</h1>
+
+    {% if error %}
+        <div class="error-box">{{ error }}</div>
+    {% endif %}
+
+    <form method="POST">
+        {% csrf_token %}
+        <label for="username">Username:</label>
+        <input type="text" id="username" name="username" required>
+
+        <label for="password">Password:</label>
+        <input type="password" id="password" name="password" required>
+
+        <label for="role">Role:</label>
+        <select id="role" name="role" required>
+            <option value="patient">Patient (Book & view own)</option>
+            <option value="doctor">Doctor (View all & update status)</option>
+            <option value="admin">Admin (Full access + Delete)</option>
+        </select>
+
+        <button type="submit" class="btn btn-success btn-full">Sign Up</button>
+    </form>
+
+    <p class="auth-footer">Already have an account? <a href="{% url 'login' %}">Login</a></p>
+</div>
+{% endblock %}

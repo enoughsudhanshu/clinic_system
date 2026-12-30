@@ -1,0 +1,57 @@
+{% extends 'appointments/base.html' %}
+
+{% block title %}Appointments - Clinic Care{% endblock %}
+
+{% block content %}
+<div class="card">
+    <div class="page-header">
+        <h1>Clinic Appointments</h1>
+        <a href="{% url 'appointment_create' %}" class="btn btn-primary">+ Book Appointment</a>
+    </div>
+
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Patient</th>
+                    <th>Phone</th>
+                    <th>Doctor</th>
+                    <th>Date</th>
+                    <th>Time</th>
+                    <th>Reason</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in appointments %}
+                <tr>
+                    <td>{{ item.id }}</td>
+                    <td>{{ item.patient_name }}</td>
+                    <td>{{ item.phone }}</td>
+                    <td>{{ item.doctor_name }}</td>
+                    <td>{{ item.appointment_date }}</td>
+                    <td>{{ item.appointment_time }}</td>
+                    <td>{{ item.reason }}</td>
+                    <td><span class="badge {{ item.status }}">{{ item.status }}</span></td>
+                    <td>
+                        <a href="{% url 'appointment_update' item.id %}" class="btn btn-edit">Edit</a>
+                        {% if role == 'admin' %}
+                            <form action="{% url 'appointment_delete' item.id %}" method="POST" style="display:inline;">
+                                {% csrf_token %}
+                                <button type="submit" class="btn btn-delete" onclick="return confirm('Delete this appointment?');">Delete</button>
+                            </form>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="9">No appointments found. Click "+ Book Appointment" to create one.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

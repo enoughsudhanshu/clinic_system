@@ -1,0 +1,41 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Clinic Appointment System{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'appointments/style.css' %}">
+</head>
+<body>
+    <!-- Top Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="{% url 'appointment_list' %}" class="nav-brand">Clinic Care</a>
+
+            <div class="nav-links">
+                {% if request.user.is_authenticated %}
+                    <a href="{% url 'appointment_list' %}" class="nav-link">Appointments</a>
+                    <a href="{% url 'appointment_create' %}" class="nav-link">+ Book Appointment</a>
+
+                    <span class="nav-user">
+                        {{ request.user.username }}
+                        {% if role %}
+                            <span class="role-badge">{{ role }}</span>
+                        {% endif %}
+                    </span>
+                    <a href="{% url 'logout' %}" class="btn btn-logout">Logout</a>
+                {% else %}
+                    <a href="{% url 'login' %}" class="nav-link">Login</a>
+                    <a href="{% url 'signup' %}" class="nav-link">Sign Up</a>
+                {% endif %}
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Content -->
+    <main class="container">
+        {% block content %}{% endblock %}
+    </main>
+</body>
+</html>
